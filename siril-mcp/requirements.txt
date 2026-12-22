@@ -1,0 +1,6 @@
+# Dépendances Python (4 paquets) - Python 3.10 ou plus récent
+# mcp est épinglé en 1.x : la version 2.x a renommé FastMCP et casse ce code.
+mcp>=1.2,<2
+numpy
+astropy
+Pillow
