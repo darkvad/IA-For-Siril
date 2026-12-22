@@ -1,0 +1,94 @@
+# ==============================================================================
+# Configuration Hermes Agent - Modele Linux / Ubuntu
+# Emplacement cible : ~/.hermes/config.yaml
+# ==============================================================================
+
+model:
+  provider: "custom"
+  default: "act-nemotron-3-5"
+  api_mode: "chat_completions"
+  context_length: 262144
+
+compression:
+  enabled: true
+  threshold: 0.85
+
+display:
+  bell_on_prompt: true
+
+platform_toolsets:
+  cli:
+    - web
+    - terminal
+    - file
+    - skills
+    - todo
+    - memory
+    - vision
+
+skills:
+  creation_nudge_interval: 0
+  external_dirs:
+    - "/home/<VOTRE_UTILISATEUR>/.agents/skills"
+  disabled:
+    - cavecrew
+    - lean-build
+    - migration
+    - safe-refactor
+    - surgical-patch
+    - claude-code
+    - codex
+    - computer-use
+    - architecture-diagram
+    - ascii-video
+    - baoyu-infographic
+    - claude-design
+    - humanizer
+    - manim-video
+    - p5js
+    - popular-web-designs
+    - songwriting-and-ai-music
+    - sdlc-review
+    - email-inbox-triage
+    - himalaya
+    - youtube-content
+    - obsidian
+    - document-to-action-items
+    - google-workspace
+    - maps
+    - meeting-action-items
+    - microsoft-office
+    - product-price-monitor
+    - teams-meeting-pipeline
+    - weekly-review-planning
+    - arxiv
+    - competitor-news-monitor
+    - grounded-citations
+    - codebase-inspection
+    - dogfood
+    - github
+    - requesting-code-review
+    - simplify-code
+    - spike
+    - test-driven-development
+    - blocked-page-recovery
+
+mcp_servers:
+  siril:
+    command: "/home/<VOTRE_UTILISATEUR>/Astronomie/siril-mcp/.venv/bin/python"
+    args:
+      - "/home/<VOTRE_UTILISATEUR>/Astronomie/siril-mcp/siril_mcp_server.py"
+    env:
+      SIRIL_WORKSPACE: "/home/<VOTRE_UTILISATEUR>/Astronomie/workspace"
+      SIRIL_CMD: "/usr/bin/siril-cli"
+      SIRIL_PREVIEW_MODE: "file"
+      SIRIL_ALLOW_ALL_SCRIPTS: "1"
+      SIRIL_ALLOWED_PYSCRIPTS: "BlurXTerminator.py"
+    lazy: false
+    keepalive_interval: 30
+    timeout: 300
+
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false

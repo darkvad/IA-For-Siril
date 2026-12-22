@@ -1,0 +1,33 @@
+# ==============================================================================
+# Configuration LiteLLM Proxy
+# Emplacement cible :
+#   - Windows : C:\IA\liteLLM\config.yaml
+#   - Linux   : ~/IA/config.yaml
+# ==============================================================================
+
+model_list:
+  # Modele principal (raisonnement + outils + vision)
+  - model_name: act-nemotron-3-5
+    litellm_params:
+      model: nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b
+      api_key: os.environ/NVIDIA_API_KEY
+
+  # Modele de secours vision / haute cadence (Groq Free Tier)
+  - model_name: groq-qwen-vision
+    litellm_params:
+      model: groq/qwen/qwen3.8-27b
+      api_key: os.environ/GROQ_API_KEY
+
+  # Optionnel : secours pay-as-you-go haute fiabilite (OpenRouter)
+  # - model_name: claude-sonnet-secours
+  #   litellm_params:
+  #     model: openrouter/anthropic/claude-sonnet-4-6
+  #     api_key: os.environ/OPENROUTER_API_KEY
+
+router_settings:
+  # Bascule automatique vers Groq Qwen Vision si NVIDIA NIM renvoie une erreur 503 sur une image
+  fallbacks:
+    - {"act-nemotron-3-5": ["groq-qwen-vision"]}
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
